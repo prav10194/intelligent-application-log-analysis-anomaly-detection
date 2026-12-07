@@ -1,1 +1,6 @@
-
+2026-11-20T14:20:00.100Z | INFO | auth-service | event_id=test-001 | User login succeeded user_id=501 ip=192.0.2.15 latency_ms=76
+2026-11-20T14:20:05.220Z | INFO | profile-service | event_id=test-002 | User profile loaded user_id=501 latency_ms=93
+2026-11-20T14:21:10.301Z | WARNING | profile-service | event_id=test-003 | Profile datastore response slow latency_ms=1650 threshold_ms=1200
+2026-11-20T14:22:00.011Z | ERROR | auth-service | event_id=test-004 | Login rejected reason=expired_token user_id=810 ip=198.51.100.24
+2026-11-20T14:22:01.145Z | ERROR | auth-service | event_id=test-005 | Login rejected reason=expired_token user_id=810 ip=198.51.100.24
+2026-11-20T14:23:44.994Z | INFO | health-service | event_id=test-006 | Dependency health check completed healthy=8 degraded=0 unavailable=0

@@ -1,1 +1,46 @@
-
+{
+  "schema_version": "1.0",
+  "description": "Expected anomalies embedded in the Day 2 sample logs.",
+  "anomalies": [
+    {
+      "label": "brute_force_authentication",
+      "severity": "critical",
+      "source_file": "application.log",
+      "event_ids": ["app-008", "app-009", "app-010", "app-011"],
+      "expected": true,
+      "reason": "Repeated invalid-password failures from one IP followed by an account lock."
+    },
+    {
+      "label": "payment_service_timeout_cluster",
+      "severity": "critical",
+      "source_file": "application.log",
+      "event_ids": ["app-013", "app-014", "app-015", "app-016"],
+      "expected": true,
+      "reason": "Latency degradation followed by three consecutive provider timeouts."
+    },
+    {
+      "label": "unusual_traffic_burst",
+      "severity": "critical",
+      "source_file": "server.log",
+      "event_ids": ["srv-015", "srv-016", "srv-017", "srv-018"],
+      "expected": true,
+      "reason": "A single client produced hundreds of requests in 30 seconds and triggered rate limiting and WAF blocking."
+    },
+    {
+      "label": "search_backend_repeated_failure",
+      "severity": "warning",
+      "source_file": "error.log",
+      "event_ids": ["err-008", "err-009", "err-010", "err-011"],
+      "expected": true,
+      "reason": "Three rapid search shard failures caused fallback activation."
+    },
+    {
+      "label": "payment_circuit_breaker",
+      "severity": "critical",
+      "source_file": "error.log",
+      "event_ids": ["err-012", "err-013", "err-014"],
+      "expected": true,
+      "reason": "Repeated external timeouts opened the payment circuit breaker."
+    }
+  ]
+}

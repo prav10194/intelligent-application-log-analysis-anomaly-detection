@@ -1,1 +1,66 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
 
+[project]
+name = "intelligent-application-log-analysis-anomaly-detection"
+version = "0.1.0"
+description = "Configurable application log analysis and anomaly detection pipeline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Pranav Bhatia", email = "prav10194@gmail.com" },
+]
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "httpx>=0.27,<1.0",
+    "joblib>=1.4,<2.0",
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2,<3.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.6,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "PyYAML>=6.0,<7.0",
+    "scikit-learn>=1.5,<2.0",
+    "uvicorn[standard]>=0.32,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.10,<26.0",
+    "ipykernel>=6.29,<7.0",
+    "jupyterlab>=4.3,<5.0",
+    "matplotlib>=3.9,<4.0",
+    "mypy>=1.13,<2.0",
+    "nbformat>=5.10,<6.0",
+    "pytest>=8.3,<9.0",
+    "pytest-cov>=6.0,<8.0",
+    "ruff>=0.8,<1.0",
+    "seaborn>=0.13,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "config*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

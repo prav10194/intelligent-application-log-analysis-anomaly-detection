@@ -1,1 +1,20 @@
-
+2026-11-15T08:58:11.340Z | ERROR | worker-service | event_id=err-001 | Background job failed job_id=sync-4482 error=ConnectionResetError retry=1
+2026-11-15T08:58:14.801Z | INFO | worker-service | event_id=err-002 | Background job recovered job_id=sync-4482 retry=2 duration_ms=441
+2026-11-15T09:03:28.109Z | WARNING | database | event_id=err-003 | Query execution slow query_name=order_history duration_ms=2150 threshold_ms=1500
+2026-11-15T09:05:03.742Z | ERROR | auth-service | event_id=err-004 | Authentication failure user_id=9910 ip=198.51.100.77 reason=invalid_password
+2026-11-15T09:05:07.215Z | ERROR | auth-service | event_id=err-005 | Authentication failure user_id=9910 ip=198.51.100.77 reason=invalid_password
+2026-11-15T09:05:10.608Z | ERROR | auth-service | event_id=err-006 | Authentication failure user_id=9910 ip=198.51.100.77 reason=invalid_password
+2026-11-15T09:05:14.001Z | CRITICAL | auth-service | event_id=err-007 | Brute-force threshold exceeded user_id=9910 ip=198.51.100.77 failures=10
+2026-11-15T09:08:49.731Z | ERROR | catalog-service | event_id=err-008 | Search index query failed index=products error=ShardUnavailable retry=1
+2026-11-15T09:08:50.006Z | ERROR | catalog-service | event_id=err-009 | Search index query failed index=products error=ShardUnavailable retry=2
+2026-11-15T09:08:50.340Z | ERROR | catalog-service | event_id=err-010 | Search index query failed index=products error=ShardUnavailable retry=3
+2026-11-15T09:08:51.020Z | INFO | catalog-service | event_id=err-011 | Search fallback activated backend=database duration_ms=814
+2026-11-15T09:10:22.117Z | ERROR | payment-service | event_id=err-012 | External service timeout provider=stripe timeout_ms=3000 retry=1
+2026-11-15T09:10:25.524Z | ERROR | payment-service | event_id=err-013 | External service timeout provider=stripe timeout_ms=3000 retry=2
+2026-11-15T09:10:29.010Z | CRITICAL | payment-service | event_id=err-014 | Circuit breaker opened provider=stripe failures=5 window_seconds=60
+2026-11-15T09:11:02.666Z | INFO | payment-service | event_id=err-015 | Circuit breaker entered half-open state provider=stripe
+2026-11-15T09:11:03.021Z | INFO | payment-service | event_id=err-016 | Circuit breaker closed provider=stripe probe=successful
+2026-11-15T09:14:02.105Z | ERROR | api-gateway | event_id=err-017 | Traffic anomaly threshold exceeded ip=203.0.113.250 requests=451 window_seconds=30
+2026-11-15T09:14:03.105Z | CRITICAL | waf | event_id=err-018 | Automated scraping signature matched ip=203.0.113.250 confidence=0.97
+2026-11-15T09:16:01.882Z | WARNING | disk-monitor | event_id=err-019 | Disk usage elevated mount=/var/log usage_percent=82 threshold_percent=80
+2026-11-15T09:17:10.501Z | INFO | disk-monitor | event_id=err-020 | Log rotation completed reclaimed_mb=512 usage_percent=68

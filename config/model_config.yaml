@@ -1,1 +1,25 @@
+model:
+  algorithm: isolation_forest
+  random_state: 42
+  contamination: 0.05
+  n_estimators: 200
+  max_samples: auto
+  bootstrap: false
 
+training:
+  test_size: 0.2
+  minimum_records: 100
+  retrain_interval_hours: 24
+  feature_scaling: standard
+
+features:
+  include_severity: true
+  include_component: true
+  include_message_length: true
+  include_event_frequency: true
+  include_time_features: true
+  frequency_window_minutes: 5
+
+evaluation:
+  metrics: [precision, recall, f1, roc_auc]
+  alert_threshold: 0.70

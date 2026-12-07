@@ -1,1 +1,20 @@
-
+2026-11-15T09:00:00.091Z | INFO | api-gateway | event_id=srv-001 | Request completed method=POST path=/api/v1/auth/login status=200 ip=203.0.113.10 bytes=842 latency_ms=91
+2026-11-15T09:00:03.450Z | INFO | api-gateway | event_id=srv-002 | Request completed method=GET path=/api/v1/products status=200 ip=203.0.113.10 bytes=14220 latency_ms=145
+2026-11-15T09:00:07.870Z | INFO | api-gateway | event_id=srv-003 | Request completed method=POST path=/api/v1/orders status=201 ip=203.0.113.10 bytes=1108 latency_ms=337
+2026-11-15T09:01:00.202Z | INFO | web-server | event_id=srv-004 | Static asset served method=GET path=/assets/app.js status=200 ip=192.0.2.42 bytes=284110 latency_ms=18
+2026-11-15T09:02:10.819Z | INFO | api-gateway | event_id=srv-005 | Request completed method=GET path=/api/v1/orders/ORD-73011 status=200 ip=203.0.113.10 bytes=1902 latency_ms=72
+2026-11-15T09:04:55.133Z | WARNING | load-balancer | event_id=srv-006 | Backend connection pool nearing capacity backend=api-03 active=92 capacity=100
+2026-11-15T09:05:03.701Z | WARNING | api-gateway | event_id=srv-007 | Request rejected method=POST path=/api/v1/auth/login status=401 ip=198.51.100.77 bytes=288 latency_ms=41
+2026-11-15T09:05:07.180Z | WARNING | api-gateway | event_id=srv-008 | Request rejected method=POST path=/api/v1/auth/login status=401 ip=198.51.100.77 bytes=288 latency_ms=39
+2026-11-15T09:05:10.570Z | WARNING | api-gateway | event_id=srv-009 | Request rejected method=POST path=/api/v1/auth/login status=401 ip=198.51.100.77 bytes=288 latency_ms=42
+2026-11-15T09:05:14.021Z | WARNING | api-gateway | event_id=srv-010 | Request rate limited method=POST path=/api/v1/auth/login status=429 ip=198.51.100.77 rate_per_minute=180
+2026-11-15T09:06:21.509Z | INFO | web-server | event_id=srv-011 | Health probe completed method=GET path=/health status=200 ip=10.0.4.12 bytes=64 latency_ms=4
+2026-11-15T09:10:20.012Z | WARNING | reverse-proxy | event_id=srv-012 | Upstream response delayed upstream=payment-service latency_ms=2740
+2026-11-15T09:10:22.109Z | ERROR | reverse-proxy | event_id=srv-013 | Upstream timed out upstream=payment-service status=504 timeout_ms=3000
+2026-11-15T09:12:00.004Z | INFO | api-gateway | event_id=srv-014 | Request completed method=GET path=/api/v1/catalog status=200 ip=192.0.2.88 bytes=18922 latency_ms=119
+2026-11-15T09:14:00.100Z | WARNING | api-gateway | event_id=srv-015 | Unusual request burst detected path=/api/v1/products ip=203.0.113.250 requests=420 window_seconds=30
+2026-11-15T09:14:01.101Z | WARNING | api-gateway | event_id=srv-016 | Unusual request burst detected path=/api/v1/products ip=203.0.113.250 requests=438 window_seconds=30
+2026-11-15T09:14:02.102Z | ERROR | api-gateway | event_id=srv-017 | Request rate limited path=/api/v1/products status=429 ip=203.0.113.250 requests=451 window_seconds=30
+2026-11-15T09:14:03.103Z | ERROR | waf | event_id=srv-018 | Suspected automated scraping blocked ip=203.0.113.250 signature=high_frequency_enumeration
+2026-11-15T09:15:32.783Z | INFO | load-balancer | event_id=srv-019 | Backend recovered backend=api-03 active=44 capacity=100
+2026-11-15T09:16:55.902Z | INFO | web-server | event_id=srv-020 | Health probe completed method=GET path=/health status=200 ip=10.0.4.12 bytes=64 latency_ms=3

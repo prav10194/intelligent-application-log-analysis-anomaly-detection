@@ -1,1 +1,20 @@
-
+2026-11-15T09:00:00.112Z | INFO | auth-service | event_id=app-001 | User login succeeded user_id=1842 ip=203.0.113.10 latency_ms=84
+2026-11-15T09:00:03.481Z | INFO | catalog-service | event_id=app-002 | Product search completed query="wireless keyboard" results=24 latency_ms=132
+2026-11-15T09:00:07.903Z | INFO | order-service | event_id=app-003 | Order created order_id=ORD-73011 user_id=1842 total_usd=79.99
+2026-11-15T09:00:08.190Z | INFO | payment-service | event_id=app-004 | Payment authorized order_id=ORD-73011 provider=stripe latency_ms=241
+2026-11-15T09:01:15.022Z | WARNING | inventory-service | event_id=app-005 | Inventory below reorder threshold sku=KB-104 available=4
+2026-11-15T09:02:41.887Z | INFO | notification-service | event_id=app-006 | Confirmation email queued order_id=ORD-73011 recipient_domain=example.com
+2026-11-15T09:04:12.315Z | WARNING | cache-service | event_id=app-007 | Cache miss rate elevated region=us-east-1 rate=0.38 window_seconds=300
+2026-11-15T09:05:03.740Z | ERROR | auth-service | event_id=app-008 | Login rejected reason=invalid_password user_id=9910 ip=198.51.100.77 attempt=1
+2026-11-15T09:05:07.213Z | ERROR | auth-service | event_id=app-009 | Login rejected reason=invalid_password user_id=9910 ip=198.51.100.77 attempt=2
+2026-11-15T09:05:10.606Z | ERROR | auth-service | event_id=app-010 | Login rejected reason=invalid_password user_id=9910 ip=198.51.100.77 attempt=3
+2026-11-15T09:05:13.999Z | CRITICAL | auth-service | event_id=app-011 | Account temporarily locked user_id=9910 ip=198.51.100.77 failed_attempts=10 window_seconds=60
+2026-11-15T09:07:22.441Z | INFO | order-service | event_id=app-012 | Order status updated order_id=ORD-73011 status=processing
+2026-11-15T09:10:18.777Z | WARNING | payment-service | event_id=app-013 | Provider response slow provider=stripe latency_ms=2890 threshold_ms=2000
+2026-11-15T09:10:22.115Z | ERROR | payment-service | event_id=app-014 | Payment provider timeout order_id=ORD-73028 provider=stripe timeout_ms=3000 retry=1
+2026-11-15T09:10:25.522Z | ERROR | payment-service | event_id=app-015 | Payment provider timeout order_id=ORD-73028 provider=stripe timeout_ms=3000 retry=2
+2026-11-15T09:10:29.008Z | ERROR | payment-service | event_id=app-016 | Payment provider timeout order_id=ORD-73028 provider=stripe timeout_ms=3000 retry=3
+2026-11-15T09:11:02.664Z | INFO | payment-service | event_id=app-017 | Payment authorized after retry order_id=ORD-73028 provider=stripe latency_ms=812
+2026-11-15T09:13:40.301Z | INFO | inventory-service | event_id=app-018 | Inventory reservation released order_id=ORD-72998 sku=MS-220 quantity=1
+2026-11-15T09:15:12.594Z | WARNING | recommendation-service | event_id=app-019 | Model response degraded model=recommend-v4 latency_ms=1740 fallback=true
+2026-11-15T09:16:55.930Z | INFO | health-service | event_id=app-020 | Dependency health check completed healthy=7 degraded=1 unavailable=0

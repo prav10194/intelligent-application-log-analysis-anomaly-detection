@@ -1,1 +1,28 @@
+application:
+  name: intelligent-log-analysis
+  environment: development
+  host: 127.0.0.1
+  port: 8000
+  debug: false
 
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  sample_data: data/sample
+  trained_models: models/trained
+  evaluation_results: models/evaluation
+  application_logs: logs/application
+  error_logs: logs/errors
+  alert_logs: logs/alerts
+
+ingestion:
+  supported_extensions: [.log, .txt]
+  encoding: utf-8
+  batch_size: 1000
+  poll_interval_seconds: 5
+  max_file_size_mb: 100
+
+processing:
+  timezone: UTC
+  timestamp_format: "%Y-%m-%dT%H:%M:%S.%fZ"
+  keep_unparsed_records: true
