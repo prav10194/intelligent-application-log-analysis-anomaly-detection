@@ -16,8 +16,13 @@ paths:
   alert_logs: logs/alerts
 
 ingestion:
+  input_paths:
+    - data/raw/application_logs
+    - data/raw/server_logs
+    - data/raw/error_logs
   supported_extensions: [.log, .txt]
   encoding: utf-8
+  recursive: true
   batch_size: 1000
   poll_interval_seconds: 5
   max_file_size_mb: 100
