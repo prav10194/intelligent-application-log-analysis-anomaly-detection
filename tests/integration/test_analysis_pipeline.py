@@ -27,9 +27,12 @@ def test_complete_sample_raw_to_processed_flow(tmp_path: Path) -> None:
     assert report.ingested_records == 60
     assert report.parsed_records == 60
     assert report.cleaned_records == 60
+    assert report.feature_records == 60
+    assert "message_length" in report.feature_columns
+    assert "component=__unknown__" in report.feature_columns
     assert report.parse_issues == ()
     assert report.rejected_records == ()
-    assert len(report.outputs) == 4
+    assert len(report.outputs) == 6
 
     paths = {result.path for result in report.outputs}
     assert paths == {
@@ -37,6 +40,8 @@ def test_complete_sample_raw_to_processed_flow(tmp_path: Path) -> None:
         (processed_directory / "parsed_logs/sample-logs_parsed_integration-001.csv").resolve(),
         (processed_directory / "cleaned_logs/sample-logs_cleaned_integration-001.json").resolve(),
         (processed_directory / "cleaned_logs/sample-logs_cleaned_integration-001.csv").resolve(),
+        (processed_directory / "feature_data/sample-logs_features_integration-001.json").resolve(),
+        (processed_directory / "feature_data/sample-logs_features_integration-001.csv").resolve(),
     }
     assert all(path.exists() for path in paths)
 
@@ -50,6 +55,16 @@ def test_complete_sample_raw_to_processed_flow(tmp_path: Path) -> None:
         rows = list(csv.DictReader(stream))
     assert len(rows) == 60
     assert rows[0]["timestamp"].endswith("Z")
+
+    feature_json = processed_directory / "feature_data/sample-logs_features_integration-001.json"
+    feature_payload = json.loads(feature_json.read_text(encoding="utf-8"))
+    assert len(feature_payload) == 60
+    assert set(feature_payload[0]) == {"event_id", *report.feature_columns}
+    assert all(
+        isinstance(value, (int, float))
+        for key, value in feature_payload[0].items()
+        if key != "event_id"
+    )
 
 
 def test_pipeline_prevents_reusing_the_same_run_identifier(tmp_path: Path) -> None:

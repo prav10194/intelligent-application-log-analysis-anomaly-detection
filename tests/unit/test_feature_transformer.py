@@ -1,6 +1,9 @@
 """Unit tests for categorical encoding and numeric preparation."""
 
+import math
+from dataclasses import replace
 from datetime import UTC, datetime
+from typing import Any, cast
 
 import pytest
 
@@ -90,3 +93,75 @@ def test_requires_fit_and_non_empty_training_data() -> None:
         FeatureTransformer().transform(feature_records())
     with pytest.raises(ValueError, match="empty"):
         FeatureTransformer().fit([])
+
+
+def test_empty_prediction_set_preserves_fitted_columns() -> None:
+    transformer = FeatureTransformer().fit(feature_records())
+
+    matrix = transformer.transform([])
+
+    assert matrix.shape == (0, len(transformer.feature_names))
+    assert matrix.feature_names == transformer.feature_names
+
+
+def test_missing_numeric_values_are_mean_imputed() -> None:
+    records = feature_records()
+    expected_mean = sum(record.message_length for record in records) / len(records)
+    transformer = FeatureTransformer(imputation_strategy="mean").fit(records)
+    missing = replace(records[0], message_length=cast(Any, None))
+
+    matrix = transformer.transform([missing])
+    index = matrix.feature_names.index("message_length")
+
+    assert matrix.values[0][index] == expected_mean
+
+
+def test_invalid_numeric_values_are_replaced_with_finite_values() -> None:
+    records = feature_records()
+    invalid = replace(
+        records[0],
+        error_frequency_window=cast(Any, float("nan")),
+        hour_sin=cast(Any, float("inf")),
+    )
+
+    matrix = FeatureTransformer(imputation_strategy="zero").fit_transform([invalid, records[1]])
+
+    assert all(math.isfinite(value) for row in matrix.values for value in row)
+
+
+def test_missing_categories_use_reserved_columns() -> None:
+    records = feature_records()
+    transformer = FeatureTransformer().fit(records)
+    missing = replace(
+        records[0],
+        component=cast(Any, None),
+        time_window=cast(Any, ""),
+    )
+
+    matrix = transformer.transform([missing])
+
+    assert matrix.values[0][matrix.feature_names.index("component=__missing__")] == 1.0
+    assert matrix.values[0][matrix.feature_names.index("time_window=__missing__")] == 1.0
+
+
+def test_training_and_prediction_have_identical_columns() -> None:
+    records = feature_records()
+    transformer = FeatureTransformer().fit(records)
+    training_matrix = transformer.transform(records)
+    prediction_matrix = transformer.transform(
+        [FeatureExtractor().extract([parsed_record("evt-3", "unseen", Severity.INFO, 20)])[0]]
+    )
+
+    assert prediction_matrix.feature_names == training_matrix.feature_names
+    assert prediction_matrix.shape[1] == training_matrix.shape[1]
+
+
+def test_matrix_serializes_named_feature_records() -> None:
+    matrix = FeatureTransformer().fit_transform(feature_records())
+
+    records = matrix.to_records()
+
+    assert records[0]["event_id"] == "evt-1"
+    assert records[0]["message_length"] == matrix.values[0][
+        matrix.feature_names.index("message_length")
+    ]

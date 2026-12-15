@@ -13,6 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.feature_extraction import FeatureExtractor, FeatureTransformer  # noqa: E402
 from src.ingestion import FileReader, LogCollector  # noqa: E402
 from src.preprocessing import (  # noqa: E402
     DataValidator,
@@ -40,6 +41,8 @@ class SamplePipelineReport:
     ingested_records: int
     parsed_records: int
     cleaned_records: int
+    feature_records: int
+    feature_columns: tuple[str, ...]
     parse_issues: tuple[ParseIssue, ...]
     rejected_records: tuple[RejectedRecord, ...]
     outputs: tuple[StorageResult, ...]
@@ -93,6 +96,10 @@ def process_sample_logs(
     processed_root = Path(processed_directory)
     parsed_storage = FileStorage(processed_root / "parsed_logs")
     cleaned_storage = FileStorage(processed_root / "cleaned_logs")
+    feature_storage = FileStorage(processed_root / "feature_data")
+    extracted_features = FeatureExtractor(frequency_window_minutes=5).extract(valid_cleaned)
+    feature_matrix = FeatureTransformer(standardize=False).fit_transform(extracted_features)
+    feature_records = feature_matrix.to_records()
     outputs: list[StorageResult] = []
     for output_format in output_formats:
         outputs.append(
@@ -113,12 +120,23 @@ def process_sample_logs(
                 run_id=effective_run_id,
             )
         )
+        outputs.append(
+            feature_storage.save(
+                feature_records,
+                dataset_name="sample-logs",
+                stage="features",
+                output_format=output_format,
+                run_id=effective_run_id,
+            )
+        )
 
     return SamplePipelineReport(
         discovered_files=len(collector_result.files),
         ingested_records=ingested_records,
         parsed_records=len(parsed_records),
         cleaned_records=len(valid_cleaned),
+        feature_records=len(feature_records),
+        feature_columns=feature_matrix.feature_names,
         parse_issues=tuple(parse_issues),
         rejected_records=tuple(rejected),
         outputs=tuple(outputs),
@@ -135,7 +153,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--processed-dir",
         default="data/processed",
-        help="Root directory for parsed_logs and cleaned_logs outputs.",
+        help="Root directory for parsed, cleaned, and feature outputs.",
     )
     parser.add_argument(
         "--format",
