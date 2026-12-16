@@ -23,3 +23,12 @@ features:
 evaluation:
   metrics: [precision, recall, f1, roc_auc]
   alert_threshold: 0.70
+
+statistical_detection:
+  minimum_baseline_records: 10
+  minimum_window_events: 3
+  z_score_threshold: 2.5
+  error_frequency_threshold: 0.60
+  event_volume_threshold: 20
+  severity_spike_threshold: 5
+  critical_error_count_threshold: 2
