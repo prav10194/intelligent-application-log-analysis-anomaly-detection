@@ -1,6 +1,6 @@
 alerts:
   enabled: true
-  minimum_severity: warning
+  minimum_severity: medium
   cooldown_seconds: 300
   deduplication_window_seconds: 600
 
@@ -25,6 +25,8 @@ formatting:
   template: "[{severity}] {timestamp} | component={component} | score={score} | reason={reason}{details}"
 
 channels:
+  console:
+    enabled: true
   log:
     enabled: true
     path: logs/alerts/alerts.log
