@@ -13,34 +13,15 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.anomaly_detection.model_trainer import ModelTrainer  # noqa: E402
-from src.ingestion import FileReader, LogCollector  # noqa: E402
-from src.preprocessing import (  # noqa: E402
-    DataValidator,
-    LogCleaner,
-    LogParser,
-    ParsedLogRecord,
-)
+from src.preprocessing import ParsedLogRecord  # noqa: E402
+from src.services.log_analysis_service import load_processed_logs  # noqa: E402
 from src.storage import ModelStorage  # noqa: E402
 
 
 def load_training_records(input_directory: str | Path) -> tuple[ParsedLogRecord, ...]:
     """Ingest, parse, clean, and validate all supported logs in a directory."""
 
-    collection = LogCollector([input_directory], recursive=True).collect()
-    if not collection.files:
-        details = "; ".join(issue.reason for issue in collection.issues)
-        raise ValueError(f"No valid training log files found. {details}".strip())
-    reader = FileReader()
-    parser = LogParser()
-    cleaner = LogCleaner()
-    validator = DataValidator()
-    parsed = (
-        record
-        for path in collection.files
-        for record in parser.iter_parsed(reader.iter_records(path))
-    )
-    cleaned = tuple(cleaner.iter_clean(parsed))
-    valid = tuple(record for record in cleaned if validator.validate(record).is_valid)
+    valid = load_processed_logs(input_directory)
     if not valid:
         raise ValueError("No valid records remain after parsing, cleaning, and validation.")
     return valid
