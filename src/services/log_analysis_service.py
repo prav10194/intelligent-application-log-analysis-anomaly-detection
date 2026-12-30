@@ -23,10 +23,18 @@ class LogAnalysisResult:
     error: ServiceIssue | None = None
 
 
-def load_processed_logs(input_directory: str | Path) -> tuple[ParsedLogRecord, ...]:
+def load_processed_logs(
+    input_directory: str | Path,
+    *,
+    encoding: str = "utf-8",
+    supported_extensions: tuple[str, ...] = (".log", ".txt"),
+    recursive: bool = True,
+) -> tuple[ParsedLogRecord, ...]:
     """Share ingestion and preprocessing with model training and evaluation."""
-    collection = LogCollector([input_directory], recursive=True).collect()
-    reader = FileReader()
+    collection = LogCollector(
+        [input_directory], recursive=recursive, supported_extensions=supported_extensions
+    ).collect()
+    reader = FileReader(encoding=encoding, supported_extensions=supported_extensions)
     return _preprocess(
         record for path in collection.files for record in reader.iter_records(path)
     )
@@ -43,12 +51,27 @@ def _preprocess(records: Iterable[str | LogRecord]) -> tuple[ParsedLogRecord, ..
 
 
 class LogAnalysisService:
-    def __init__(self, *, frequency_window_minutes: float = 5) -> None:
+    def __init__(
+        self,
+        *,
+        frequency_window_minutes: float = 5,
+        encoding: str = "utf-8",
+        supported_extensions: tuple[str, ...] = (".log", ".txt"),
+        recursive: bool = True,
+    ) -> None:
         self.extractor = FeatureExtractor(frequency_window_minutes=frequency_window_minutes)
+        self.encoding = encoding
+        self.supported_extensions = supported_extensions
+        self.recursive = recursive
 
     def analyze(self, input_directory: str | Path) -> LogAnalysisResult:
         try:
-            records = load_processed_logs(input_directory)
+            records = load_processed_logs(
+                input_directory,
+                encoding=self.encoding,
+                supported_extensions=self.supported_extensions,
+                recursive=self.recursive,
+            )
         except Exception:
             return LogAnalysisResult(error=ServiceIssue(
                 "ingestion_failed", "Unable to process the supplied log files."
